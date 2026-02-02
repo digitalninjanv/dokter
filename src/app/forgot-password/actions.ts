@@ -11,8 +11,8 @@ type State = {
 }
 
 export async function requestPasswordReset(formData: FormData): Promise<State> {
-    const origin = headers().get('origin');
-    const supabase = createClient();
+    const origin = (await headers()).get('origin');
+    const supabase = await createClient();
 
     const email = formData.get('email') as string;
     

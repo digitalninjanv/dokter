@@ -46,7 +46,7 @@ async function updateLeaveBalance(userId: string, year: number, days: number) {
 }
 
 export async function updateLeaveRequestStatus(requestId: number, newStatus: 'Disetujui' | 'Ditolak') {
-  const supabase = createClient()
+  const supabase = await createClient()
 
   // Step 1: Fetch the original request to get all necessary data first.
   const { data: originalRequest, error: fetchError } = await supabase

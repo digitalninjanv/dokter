@@ -33,7 +33,7 @@ export async function login(prevState: LoginState | undefined, formData: FormDat
   }
 
   // 2. Lakukan login menggunakan email dan password dengan client standar
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error: signInError } = await supabase.auth.signInWithPassword({
       email: profile.email,
       password: password,

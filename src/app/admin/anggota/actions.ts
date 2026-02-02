@@ -53,7 +53,7 @@ export async function addMember(formData: FormData) {
 
   // Send welcome email
   try {
-    const origin = headers().get('origin') || 'http://localhost:9002';
+    const origin = (await headers()).get('origin') || 'http://localhost:9002';
     await sendNewUserWelcomeEmail({
         to: email,
         name: name,

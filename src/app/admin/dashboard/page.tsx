@@ -34,7 +34,7 @@ export type MonthlyRequestStat = {
 }
 
 async function getStatsData() {
-    const supabase = createClient();
+    const supabase = await createClient();
     const today = new Date();
     const firstDayOfMonth = format(startOfMonth(today), 'yyyy-MM-dd');
 
@@ -72,7 +72,7 @@ async function getStatsData() {
 }
 
 async function getRecentRequests() {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data, error } = await supabase
         .from('leave_requests')
         .select('id, title, created_at, status, profiles (name, avatar_url)')
@@ -87,7 +87,7 @@ async function getRecentRequests() {
 }
 
 async function getChartData() {
-    const supabase = createClient();
+    const supabase = await createClient();
     const today = new Date();
     const sixMonthsAgo = format(startOfMonth(subMonths(today, 5)), 'yyyy-MM-dd');
 

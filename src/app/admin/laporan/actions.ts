@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { format } from 'date-fns';
 
 export async function getLeaveRequestsForExport(year: number) {
-    const supabase = createClient();
+    const supabase = await createClient();
 
     const { data, error } = await supabase
         .from('leave_requests')

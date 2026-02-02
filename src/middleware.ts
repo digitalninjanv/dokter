@@ -26,7 +26,6 @@ export async function middleware(request: NextRequest) {
   // Scenario 2: User is logged in and tries to access an auth route (e.g., login, register)
   if (user && isAuthRoute) {
     // We need a supabase client to check the role.
-    // We can create one here, as it will have the auth context from the request cookies.
     const supabase = createServerClient<Database>(
         process.env.NEXT_PUBLIC_SUPABASE_URL!,
         process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -40,8 +39,30 @@ export async function middleware(request: NextRequest) {
       )
 
     const { data: role } = await supabase.rpc('get_user_role');
-    const redirectUrl = role === 'admin' ? '/admin/dashboard' : '/dashboard'
+    const redirectUrl = role === 'admin' ? '/admin' : '/dashboard'
     return NextResponse.redirect(new URL(redirectUrl, request.url))
+  }
+
+  // Scenario 3: User is logged in and tries to access Admin route
+  if (user && pathname.startsWith('/admin')) {
+      const supabase = createServerClient<Database>(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        {
+          cookies: {
+            get(name: string) {
+              return request.cookies.get(name)?.value
+            },
+          },
+        }
+      )
+
+      const { data: role } = await supabase.rpc('get_user_role');
+
+      if (role !== 'admin') {
+          // Redirect non-admins to dashboard
+          return NextResponse.redirect(new URL('/dashboard', request.url));
+      }
   }
 
   // Default case: If no specific redirection logic matched, continue the request chain.

@@ -199,6 +199,14 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      update_leave_balance: {
+        Args: {
+          p_user_id: string
+          p_year: number
+          p_days_to_add: number
+        }
+        Returns: void
+      }
     }
     Enums: {
       [_ in never]: never

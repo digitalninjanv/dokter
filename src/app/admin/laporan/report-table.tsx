@@ -16,7 +16,7 @@ export type LeaveBalanceReport = {
 }
 
 const getLeaveBalances = async (year: number, query: string): Promise<LeaveBalanceReport[]> => {
-    const supabase = createClient();
+    const supabase = await createClient();
     
     let queryBuilder = supabase
         .from('profiles')

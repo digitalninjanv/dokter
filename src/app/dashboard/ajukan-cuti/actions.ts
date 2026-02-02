@@ -29,7 +29,7 @@ export type FormState = {
 }
 
 export async function submitLeaveRequest(prevState: FormState | undefined, formData: FormData): Promise<FormState> {
-  const supabase = createClient()
+  const supabase = await createClient()
 
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -118,7 +118,7 @@ export async function submitLeaveRequest(prevState: FormState | undefined, formD
 
 
 export async function uploadAttachment(formData: FormData) {
-    const supabase = createClient();
+    const supabase = await createClient();
     const file = formData.get('attachment') as File | null;
 
     if (!file || file.size === 0) {

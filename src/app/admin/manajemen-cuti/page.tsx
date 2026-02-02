@@ -19,7 +19,7 @@ export type LeaveRequest = Database['public']['Tables']['leave_requests']['Row']
 const ITEMS_PER_PAGE = 10;
 
 async function getLeaveRequests(status: 'Menunggu' | 'Semua', page: number) {
-    const supabase = createClient();
+    const supabase = await createClient();
     const offset = (page - 1) * ITEMS_PER_PAGE;
 
     let query = supabase
@@ -63,7 +63,7 @@ export default async function ManajemenCutiPage({
   const currentPage = Number(searchParams?.page) || 1;
 
   // We fetch counts separately and in parallel for the tab triggers
-  const supabase = createClient();
+  const supabase = await createClient();
   const waitingCountPromise = supabase.from('leave_requests').select('id', { count: 'exact', head: true }).eq('status', 'Menunggu');
   const allCountPromise = supabase.from('leave_requests').select('id', { count: 'exact', head: true });
 
