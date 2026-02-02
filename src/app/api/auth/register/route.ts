@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'ID PJLP atau Email sudah terdaftar. Silakan gunakan yang lain.' }, { status: 409 }) // 409 Conflict
   }
 
-  const supabase = createClient()
+  const supabase = await createClient()
 
   const { data: { user }, error: signUpError } = await supabase.auth.signUp({
     email,

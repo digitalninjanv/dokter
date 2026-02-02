@@ -24,7 +24,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 // This is now a Server Component, which is much more performant.
 // It fetches user data on the server and passes it down.
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   // Simplified navItems for the server-side sidebar

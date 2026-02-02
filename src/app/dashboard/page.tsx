@@ -9,6 +9,9 @@ import { LeaveDonutChart } from "@/components/siap-cuti/leave-donut-chart";
 import { createClient } from "@/lib/supabase/server";
 import { format } from "date-fns";
 import { id } from "date-fns/locale";
+import type { Database } from "@/types/supabase";
+
+type LeaveRequest = Database['public']['Tables']['leave_requests']['Row'];
 
 const getStatusColor = (status: string): string => {
     switch (status) {
@@ -24,7 +27,7 @@ const getStatusColor = (status: string): string => {
 }
 
 export default async function DashboardPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) {
@@ -32,7 +35,7 @@ export default async function DashboardPage() {
   }
 
   let leaveBalance = null;
-  let recentLeaveRequests = [];
+  let recentLeaveRequests: LeaveRequest[] = [];
 
   try {
       const currentYear = new Date().getFullYear();

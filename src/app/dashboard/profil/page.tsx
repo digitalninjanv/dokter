@@ -8,7 +8,7 @@ export type Profile = Database['public']['Tables']['profiles']['Row'];
 
 // This is now a pure server component.
 export default async function ProfilPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const {
       data: { user },

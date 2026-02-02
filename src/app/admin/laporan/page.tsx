@@ -24,7 +24,7 @@ export default async function LaporanPage({
     const selectedYear = Number(searchParams?.year) || new Date().getFullYear();
 
     // Fetch all distinct years from the database to make the dropdown dynamic
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data: yearData, error } = await supabase
       .from('leave_requests')
       .select('start_date');

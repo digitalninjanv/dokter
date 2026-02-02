@@ -19,7 +19,7 @@ export type FormState = {
 };
 
 export async function updateProfile(prevState: FormState, formData: FormData): Promise<FormState> {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const {
     data: { user },
@@ -81,7 +81,7 @@ export async function updateProfile(prevState: FormState, formData: FormData): P
 }
 
 export async function changePassword(formData: FormData) {
-    const supabase = createClient();
+    const supabase = await createClient();
     
     const newPassword = formData.get("new_password") as string;
     const confirmPassword = formData.get("confirm_password") as string;

@@ -15,7 +15,7 @@ export type Profile = Database['public']['Tables']['profiles']['Row'];
 const ITEMS_PER_PAGE = 10;
 
 async function MemberList({ query, currentPage }: { query: string, currentPage: number }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const offset = (currentPage - 1) * ITEMS_PER_PAGE;
 
   let queryBuilder = supabase
